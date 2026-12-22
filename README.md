@@ -8,7 +8,7 @@ Yibri calcula las sugerencias mediante reglas, coincidencias de prefijo y frecue
 
 1. Abre IntelliJ IDEA y entra en **Settings / Preferences → Plugins**.
 2. En el menú del engranaje, elige **Install Plugin from Disk…**.
-3. Selecciona `build/distributions/yibri-0.2.0.zip` y reinicia el IDE si te lo solicita.
+3. Selecciona `build/distributions/yibri-0.3.0.zip` y reinicia el IDE si te lo solicita.
 
 ## Uso
 
@@ -31,8 +31,18 @@ El catálogo integrado expande cada palabra clave en los bloques más habituales
 
 También se completa `System.out.println`. Las sugerencias del proyecto abarcan sentencias y pequeños bloques que pueden ocupar hasta seis líneas. Para mantener ágil el editor, la búsqueda inicial se acota a 150 archivos Java de las raíces de código fuente, 500 sentencias por archivo y fragmentos de 400 caracteres. El caché se actualiza al cambiar el código. Los comentarios, las cadenas de texto y los archivos de otros lenguajes se omiten como contextos de sugerencia.
 
+## Snippets personalizados
+
+1. Abre **Settings → Tools → Yibri Snippets** (o busca «Yibri Snippets» en los ajustes).
+2. Pulsa **+** y escribe un activador, por ejemplo `ejercicio1`, y el código Java que quieres guardar.
+3. Guarda el snippet y pulsa **Apply** u **OK** en los ajustes.
+4. En cualquier archivo Java, escribe el activador como único texto de una línea. Yibri muestra el bloque completo en gris. Pulsa **Tab** para reemplazar el activador por el código, o **Esc** para descartarlo.
+
+Puedes editar o eliminar los snippets desde los mismos ajustes. Se guardan localmente, se conservan entre reinicios y están disponibles en tus proyectos Java. El código de los snippets personalizados es el que introduces, con su indentación relativa, y puede superar las seis líneas del autocompletado habitual.
+
 ## Verificación
 
+- 0.3.0: 40 pruebas superadas, incluidos los ajustes de snippets y la expansión en el editor. Plugin Verifier compatible e instalación aislada con Ultimate desactivado.
 - 0.2.0: 27 pruebas unitarias, Java PSI y del editor superadas; Plugin Verifier compatible con IU-263.8311.190.
 - 0.1.0: 19 pruebas unitarias, Java PSI y del editor superadas.
 - ZIP válido y compatible según IntelliJ Plugin Verifier.

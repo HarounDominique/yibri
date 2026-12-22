@@ -4,12 +4,14 @@ import com.intellij.openapi.components.Service
 import com.intellij.openapi.editor.Document
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.util.text.StringUtil
 import com.intellij.psi.*
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.util.IncorrectOperationException
 import com.yibri.predict.Prediction
 import com.yibri.predict.PredictionCandidate
 import com.yibri.predict.PredictionEngine
+import com.yibri.snippets.SnippetSettings
 
 @Service(Service.Level.PROJECT)
 internal class JavaPredictions(private val project: Project) {
@@ -23,13 +25,21 @@ internal class JavaPredictions(private val project: Project) {
         val linePrefix = document.charsSequence.subSequence(start, offset).toString()
         val indent = linePrefix.takeWhile { it == ' ' || it == '\t' }
         val prefix = linePrefix.removePrefix(indent)
-        if (prefix.trim().length < 2) return null
+        if (prefix.isEmpty()) return null
         val trailing = document.charsSequence.subSequence(offset, document.getLineEndOffset(line)).toString()
         val context = file.findElementAt(offset - 1) ?: return null
-        if (PsiTreeUtil.getParentOfType(context, PsiCodeBlock::class.java, false) == null) return null
         if (PsiTreeUtil.getParentOfType(context, PsiComment::class.java, false) != null) return null
         val literal = PsiTreeUtil.getParentOfType(context, PsiLiteralExpression::class.java, false)
         if (literal?.type?.equalsToText("java.lang.String") == true || literal?.type == PsiTypes.charType()) return null
+
+        // Explicit snippets also work at class level, before Java has parsed the trigger as code.
+        if (trailing.isBlank() && prefix.all { it.isJavaIdentifierPart() }) {
+            SnippetSettings.getInstance().find(prefix)?.let { snippet ->
+                val code = StringUtil.convertLineSeparators(snippet.code).trimIndent().replace("\n", "\n$indent")
+                if (code.isNotBlank()) return Prediction(code, triggerToReplace = prefix)
+            }
+        }
+        if (prefix.trim().length < 2 || PsiTreeUtil.getParentOfType(context, PsiCodeBlock::class.java, false) == null) return null
 
         val method = PsiTreeUtil.getParentOfType(context, PsiMethod::class.java)
         val variables = visibleVariables(context, method)

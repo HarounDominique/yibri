@@ -56,10 +56,12 @@ Alcance confirmado por el usuario el 2026-12-22: activadores personalizados, una
 
 ### Verificación de snippets personalizados
 
-- [ ] Crear, editar y eliminar un snippet mediante los ajustes, guardar y recuperar el estado tras recargarlo; validar activadores vacíos o duplicados.
-- [ ] Escribir `ejercicio1` y ver el código completo en gris. Tab sustituye el activador por el bloque, incluido uno de más de seis líneas; Esc descarta la sugerencia sin editar el documento.
-- [ ] Respetar indentación, texto existente, ámbito Java y las predicciones anteriores. Reconocer solamente un activador completo en su propia línea.
-- [ ] Construir un nuevo ZIP y comprobar las pruebas del editor, la estructura y el Plugin Verifier.
+- [x] Crear, editar y eliminar un snippet mediante los ajustes, guardar y recuperar el estado tras recargarlo; validar activadores vacíos o duplicados.
+- [x] Escribir `ejercicio1` y ver el código completo en gris. Tab sustituye el activador por el bloque, incluido uno de más de seis líneas; Esc descarta la sugerencia sin editar el documento.
+- [x] Respetar indentación, texto existente, ámbito Java y las predicciones anteriores. Reconocer solamente un activador completo en su propia línea.
+- [x] Construir un nuevo ZIP y comprobar las pruebas del editor, la estructura y el Plugin Verifier.
+
+La versión 0.3.0 pasa 40 pruebas y Plugin Verifier declara compatibilidad con IU-263.8311.190. El ZIP se cargó en una instancia aislada con Ultimate deshabilitado.
 
 ## Tech Stack
 

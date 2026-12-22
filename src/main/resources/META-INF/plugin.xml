@@ -2,7 +2,7 @@
     <id>com.yibri.java.predictive</id>
     <name>Yibri</name>
     <vendor>Yibri</vendor>
-    <description><![CDATA[Deterministic, local Java code suggestions using common patterns and project code.]]></description>
+    <description><![CDATA[Deterministic, local Java code suggestions using common patterns, project code and custom snippet triggers.]]></description>
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.java</depends>
     <extensions defaultExtensionNs="com.intellij">

@@ -11,6 +11,7 @@ internal data class Prediction(
     val beforeExisting: String,
     val existing: String = "",
     val afterExisting: String = "",
+    val triggerToReplace: String? = null,
 ) {
     val insertedText: String get() = beforeExisting + afterExisting
 }
