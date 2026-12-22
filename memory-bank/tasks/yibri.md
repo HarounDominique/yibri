@@ -1,7 +1,7 @@
 ---
 slug: yibri
 spec: SPEC-yibri.md
-status: planned
+status: approved
 ---
 
 ## Implementation Roadmap
