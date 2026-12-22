@@ -1,6 +1,6 @@
 # Spec — Yibri, autocompletado predictivo de Java
 
-status: draft
+status: approved
 
 ## Objective
 
