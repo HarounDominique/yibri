@@ -1,0 +1,8 @@
+<idea-plugin>
+    <id>com.yibri.java.predictive</id>
+    <name>Yibri</name>
+    <vendor>Yibri</vendor>
+    <description><![CDATA[Deterministic, local Java code suggestions using common patterns and project code.]]></description>
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.java</depends>
+</idea-plugin>

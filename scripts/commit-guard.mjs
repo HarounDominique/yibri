@@ -32,8 +32,8 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
-const PRODUCTION_EXTS = (process.env.PRODUCTION_EXTS ?? "py js ts jsx tsx go rs java rb php c cpp h hpp cs").split(/\s+/).filter(Boolean);
-const TEST_NAME_PATTERNS = (process.env.TEST_NAME_PATTERNS ?? "test_* *_test.* *.test.* *.spec.*").split(/\s+/).filter(Boolean);
+const PRODUCTION_EXTS = (process.env.PRODUCTION_EXTS ?? "py js ts jsx tsx go rs java kt rb php c cpp h hpp cs").split(/\s+/).filter(Boolean);
+const TEST_NAME_PATTERNS = (process.env.TEST_NAME_PATTERNS ?? "test_* *_test.* *.test.* *.spec.* *Test.kt").split(/\s+/).filter(Boolean);
 const LAST_TEST_RESULT_FILE = process.env.SEED_LAST_TEST_RESULT_FILE ?? "memory-bank/.local/last-test-exit-code";
 
 /** Git reports forward slashes on every platform, Windows included. Backslashes

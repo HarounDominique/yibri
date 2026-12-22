@@ -46,7 +46,7 @@ Si hay varias sustituciones igualmente válidas, se descarta esa adaptación.
 
 ## Tech Stack
 
-- IntelliJ IDEA 2026.3.x, build `263`, con Java PSI y el plugin Java integrado (`com.intellij.java`).
+- IntelliJ IDEA 2026.3.1 o actualización posterior de la rama `263`, con Java PSI y el plugin Java integrado (`com.intellij.java`).
 - Kotlin 2.x para el código del plugin y JVM 25, correspondiente al runtime de la plataforma 2026.3.
 - Gradle 9 y el plugin oficial IntelliJ Platform Gradle Plugin 2.x. El wrapper y la versión de plataforma se fijarán en el repositorio para reproducibilidad.
 - `InlineCompletionProvider` y las acciones nativas de inline completion para visualizar, aceptar y cancelar sugerencias.
@@ -107,7 +107,7 @@ data class PredictionCandidate(
 - [ ] La sugerencia aparece en gris y Tab inserta el código esperado sin duplicar lo escrito. Esc permite continuar editando.
 - [ ] El formato respeta la indentación de destino; no se producen sugerencias en otros lenguajes ni se fuerza una sugerencia cuando no hay coincidencias fiables.
 - [ ] Los cambios en el código del proyecto se reflejan en las predicciones, sin consultas ni pausas apreciables en la interfaz por analizar todos los archivos en cada pulsación.
-- [ ] El ZIP se construye, supera las verificaciones y se instala localmente en IntelliJ IDEA 2026.3.x con la funcionalidad gratuita.
+- [ ] El ZIP se construye, supera las verificaciones y se instala localmente en IntelliJ IDEA 2026.3.1 o actualización posterior de la rama `263` con la funcionalidad gratuita.
 
 ## Open Questions
 

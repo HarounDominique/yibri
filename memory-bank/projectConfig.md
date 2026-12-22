@@ -10,12 +10,10 @@ schema_version: 1
 
 ## Detected Stack
 
-[none — no source yet]
-
-- Language(s): None detected.
-- Source/test layout: None yet.
-- Existing test-naming convention: None yet.
-- Existing branch naming: No existing commits or named branches. Current unborn branch is `master`.
+- Language(s): Kotlin (JVM 25) and Java (language supported by the plugin).
+- Source/test layout: `src/main/kotlin`, `src/main/resources`, `src/test/kotlin`.
+- Existing test-naming convention: `*Test.kt`.
+- Existing branch naming: `master` and `codex/<slug>`.
 
 ## Complexity Overrides
 
