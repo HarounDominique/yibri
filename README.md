@@ -8,7 +8,7 @@ Yibri calcula las sugerencias mediante reglas, coincidencias de prefijo y frecue
 
 1. Abre IntelliJ IDEA y entra en **Settings / Preferences → Plugins**.
 2. En el menú del engranaje, elige **Install Plugin from Disk…**.
-3. Selecciona `build/distributions/yibri-0.1.0.zip` y reinicia el IDE si te lo solicita.
+3. Selecciona `build/distributions/yibri-0.2.0.zip` y reinicia el IDE si te lo solicita.
 
 ## Uso
 
@@ -16,11 +16,25 @@ Escribe código dentro de un bloque Java. Cuando Yibri encuentra una coincidenci
 
 Al escribir `fo` con una colección o un array visible, el plugin puede completar un `for` que utiliza esa variable. Si el proyecto contiene un fragmento compatible con el prefijo, Yibri prioriza el código del proyecto y adapta los nombres de las variables cuando la correspondencia por tipo es inequívoca.
 
-El catálogo inicial incluye `for`, `if`, `return` y `System.out.println`. Las sugerencias del proyecto abarcan sentencias y pequeños bloques que pueden ocupar hasta seis líneas. Para mantener ágil el editor, la búsqueda inicial se acota a 150 archivos Java de las raíces de código fuente, 500 sentencias por archivo y fragmentos de 400 caracteres. El caché se actualiza al cambiar el código. Los comentarios, las cadenas de texto y los archivos de otros lenguajes se omiten como contextos de sugerencia.
+El catálogo integrado expande cada palabra clave en los bloques más habituales y solo los ofrece donde el contexto Java los hace válidos:
 
-## Verificación de la versión 0.1.0
+| Palabra clave | Bloques |
+|---|---|
+| `for` | for-each sobre la colección o el array visible; bucle con índice hasta `.size()`, `.length` o el `int` visible |
+| `while` / `do` | `it.hasNext()` con un `Iterator`, `!cola.isEmpty()` con una `Queue`, el `boolean` visible o `true` |
+| `if` / `else` | condición booleana, `!= null`, cláusula de guarda `== null` con `return;`, `isEmpty()`, `> 0`; `else` y `else if` solo tras un `if` sin `else` |
+| `switch` | un `case` por constante con un `enum` (hasta cuatro) o `default`; sintaxis con flecha desde Java 14 |
+| `try` / `catch` / `finally` | `try/catch (Exception e)`, `try/finally`; tras un `try`, `catch` de la excepción comprobada que lanza el bloque |
+| `throw` | `IllegalArgumentException`, `IllegalStateException`, `UnsupportedOperationException` |
+| `return` | `return;`, la variable compatible o el valor por defecto del tipo (`null`, `false`, `0`…) |
+| `break` / `continue` | solo dentro de un bucle (o un `switch` para `break`) |
 
-- 19 pruebas unitarias, Java PSI y del editor superadas.
+También se completa `System.out.println`. Las sugerencias del proyecto abarcan sentencias y pequeños bloques que pueden ocupar hasta seis líneas. Para mantener ágil el editor, la búsqueda inicial se acota a 150 archivos Java de las raíces de código fuente, 500 sentencias por archivo y fragmentos de 400 caracteres. El caché se actualiza al cambiar el código. Los comentarios, las cadenas de texto y los archivos de otros lenguajes se omiten como contextos de sugerencia.
+
+## Verificación
+
+- 0.2.0: 27 pruebas unitarias, Java PSI y del editor superadas; Plugin Verifier compatible con IU-263.8311.190.
+- 0.1.0: 19 pruebas unitarias, Java PSI y del editor superadas.
 - ZIP válido y compatible según IntelliJ Plugin Verifier.
 - Instalación y carga verificadas en IntelliJ IDEA 2026.3.1 de macOS con Ultimate desactivado.
 

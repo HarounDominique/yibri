@@ -109,8 +109,15 @@ internal class JavaPredictions(private val project: Project) {
         factory: PsiElementFactory,
     ): Boolean {
         if (!PredictionEngine.withinLimits(text)) return false
+        val clause = JavaPatterns.CLAUSE_KEYWORDS.firstOrNull { text.startsWith(it) && !text.getOrElse(it.length) { ' ' }.isJavaIdentifierPart() }
+        // A clause is parsed together with a minimal statement it can belong to.
+        val host = when (clause) {
+            "else" -> "if (true) {\n} "
+            "catch", "finally" -> "try {\n} "
+            else -> ""
+        }
         val statement = try {
-            factory.createStatementFromText(text, context)
+            factory.createStatementFromText(host + text, context)
         } catch (_: IncorrectOperationException) {
             return false
         }
@@ -118,10 +125,11 @@ internal class JavaPredictions(private val project: Project) {
         if (PsiTreeUtil.findChildrenOfType(statement, PsiJavaCodeReferenceElement::class.java).any { it.resolve() == null }) return false
         val localNames = variables.filterNot { it is PsiField }.mapTo(HashSet()) { it.name }
         if (PsiTreeUtil.findChildrenOfType(statement, PsiLocalVariable::class.java).any { it.name in localNames }) return false
-        if (statement is PsiBreakStatement && statement.findExitedStatement() == null) return false
-        if (statement is PsiContinueStatement && statement.findContinuedStatement() == null) return false
-        if (PsiTreeUtil.findChildrenOfType(statement, PsiBreakStatement::class.java).any { it.findExitedStatement() == null }) return false
-        if (PsiTreeUtil.findChildrenOfType(statement, PsiContinueStatement::class.java).any { it.findContinuedStatement() == null }) return false
+        // A jump without a target inside the suggestion must have one around the caret.
+        val breaks = PsiTreeUtil.findChildrenOfType(statement, PsiBreakStatement::class.java) + listOfNotNull(statement as? PsiBreakStatement)
+        if (breaks.any { it.findExitedStatement() == null && !jumpTargetExists(context, it.labelIdentifier?.text, true) }) return false
+        val continues = PsiTreeUtil.findChildrenOfType(statement, PsiContinueStatement::class.java) + listOfNotNull(statement as? PsiContinueStatement)
+        if (continues.any { it.findContinuedStatement() == null && !jumpTargetExists(context, it.labelIdentifier?.text, false) }) return false
         val returns = PsiTreeUtil.findChildrenOfType(statement, PsiReturnStatement::class.java).toMutableList()
         if (statement is PsiReturnStatement && statement !in returns) returns.add(statement)
         for (returnStatement in returns) {
@@ -131,6 +139,19 @@ internal class JavaPredictions(private val project: Project) {
             if (value != null && (value.type?.let { returnType.isAssignableFrom(it) } != true)) return false
         }
         return true
+    }
+
+    private fun jumpTargetExists(context: PsiElement, label: String?, isBreak: Boolean): Boolean {
+        var element: PsiElement? = context
+        while (element != null && element !is PsiMember && element !is PsiLambdaExpression && element !is PsiFile) {
+            when {
+                label != null -> if (element is PsiLabeledStatement && element.name == label) return true
+                element is PsiLoopStatement -> return true
+                isBreak && element is PsiSwitchStatement -> return true
+            }
+            element = element.parent
+        }
+        return false
     }
 
     private companion object {

@@ -16,7 +16,7 @@ Crear un plugin de IntelliJ IDEA que, mientras se escribe código Java, proponga
 
 ### Comportamiento
 
-- Al escribir un prefijo Java, se propone una continuación sintácticamente coherente con lo que ya está escrito. Para comenzar, el catálogo cubrirá `for`, `if`, `return` y `System.out.println` en contextos aplicables.
+- Al escribir un prefijo Java, se propone una continuación sintácticamente coherente con lo que ya está escrito. El catálogo cubre las palabras clave de sentencia de Java (`for`, `while`, `do`, `if`, `else`, `switch`, `try`, `catch`, `finally`, `throw`, `return`, `break`, `continue`) y `System.out.println`; cada una se expande en sus bloques más habituales, ordenados por frecuencia de uso y filtrados por el contexto (versión 0.2.0).
 - También se recuperarán líneas, sentencias y pequeños bloques de código existentes en los archivos Java del proyecto. Las coincidencias más relevantes se ordenarán por prefijo, contexto, proximidad y frecuencia, con desempate determinista.
 - Java PSI proporcionará información sobre el contexto sintáctico, las variables visibles, sus tipos y las referencias. Un fragmento podrá adaptar nombres de variables cuando exista una correspondencia compatible e inequívoca. Las referencias incompatibles o ambiguas harán que se descarte el candidato.
 - Las sugerencias tendrán una o varias líneas, conservarán la indentación local y tendrán una longitud máxima inicial de seis líneas y 400 caracteres. Se mostrará únicamente la continuación del texto que ya escribió el usuario, respetando cualquier texto que exista después del cursor.
