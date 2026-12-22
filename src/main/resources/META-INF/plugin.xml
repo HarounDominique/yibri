@@ -5,4 +5,7 @@
     <description><![CDATA[Deterministic, local Java code suggestions using common patterns and project code.]]></description>
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.java</depends>
+    <extensions defaultExtensionNs="com.intellij">
+        <inline.completion.provider implementation="com.yibri.editor.YibriInlineCompletionProvider"/>
+    </extensions>
 </idea-plugin>

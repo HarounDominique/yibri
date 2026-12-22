@@ -7,6 +7,7 @@ import com.intellij.openapi.project.Project
 import com.intellij.psi.*
 import com.intellij.psi.util.PsiTreeUtil
 import com.intellij.util.IncorrectOperationException
+import com.yibri.predict.Prediction
 import com.yibri.predict.PredictionCandidate
 import com.yibri.predict.PredictionEngine
 
@@ -15,7 +16,7 @@ internal class JavaPredictions(private val project: Project) {
     private val fragments = ProjectFragments(project)
 
     /** Called under a read action with the current document committed. */
-    fun predict(file: PsiFile, document: Document, offset: Int): String? {
+    fun predict(file: PsiFile, document: Document, offset: Int): Prediction? {
         if (file !is PsiJavaFile || !file.isWritable || offset !in 1..document.textLength) return null
         val line = document.getLineNumber(offset)
         val start = document.getLineStartOffset(line)

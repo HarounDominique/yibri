@@ -10,7 +10,7 @@ class JavaPredictionsTest : LightJavaCodeInsightFixtureTestCase() {
     override fun getProjectDescriptor() = JAVA_21
 
     private fun predict(): String? = project.getService(JavaPredictions::class.java)
-        .predict(myFixture.file, myFixture.editor.document, myFixture.caretOffset)
+        .predict(myFixture.file, myFixture.editor.document, myFixture.caretOffset)?.insertedText
 
     fun testBuiltInLoopUsesVisibleArray() {
         myFixture.configureByText(JavaFileType.INSTANCE, """

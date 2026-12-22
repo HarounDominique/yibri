@@ -1,5 +1,6 @@
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode
 
 plugins {
     kotlin("jvm") version "2.4.21"
@@ -30,11 +31,15 @@ dependencies {
         pluginVerifier()
     }
     testImplementation("junit:junit:4.13.2")
+    testRuntimeOnly("net.bytebuddy:byte-buddy:1.17.1")
 }
 
 kotlin {
     jvmToolchain(25)
-    compilerOptions.jvmTarget.set(JvmTarget.JVM_25)
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_25)
+        jvmDefault.set(JvmDefaultMode.NO_COMPATIBILITY)
+    }
 }
 
 intellijPlatform {

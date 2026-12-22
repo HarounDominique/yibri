@@ -101,13 +101,17 @@ data class PredictionCandidate(
 
 ## Success Criteria
 
-- [ ] En un proyecto nuevo, el usuario escribe `fo` o `for`, con una colección visible, y puede aceptar una propuesta de bucle compatible.
-- [ ] En un proyecto con código repetido, se ofrece una línea o bloque existente cuando coincide con el prefijo y el contexto.
-- [ ] Un fragmento con una variable puede adaptarse a otra de tipo compatible si la correspondencia es inequívoca. Se rechazan referencias que no se puedan resolver correctamente.
-- [ ] La sugerencia aparece en gris y Tab inserta el código esperado sin duplicar lo escrito. Esc permite continuar editando.
-- [ ] El formato respeta la indentación de destino; no se producen sugerencias en otros lenguajes ni se fuerza una sugerencia cuando no hay coincidencias fiables.
-- [ ] Los cambios en el código del proyecto se reflejan en las predicciones, sin consultas ni pausas apreciables en la interfaz por analizar todos los archivos en cada pulsación.
-- [ ] El ZIP se construye, supera las verificaciones y se instala localmente en IntelliJ IDEA 2026.3.1 o actualización posterior de la rama `263` con la funcionalidad gratuita.
+- [x] En un proyecto nuevo, el usuario escribe `fo` o `for`, con una colección visible, y puede aceptar una propuesta de bucle compatible.
+- [x] En un proyecto con código repetido, se ofrece una línea o bloque existente cuando coincide con el prefijo y el contexto.
+- [x] Un fragmento con una variable puede adaptarse a otra de tipo compatible si la correspondencia es inequívoca. Se rechazan referencias que no se puedan resolver correctamente.
+- [x] La sugerencia aparece en gris y Tab inserta el código esperado sin duplicar lo escrito. Esc permite continuar editando.
+- [x] El formato respeta la indentación de destino; no se producen sugerencias en otros lenguajes ni se fuerza una sugerencia cuando no hay coincidencias fiables.
+- [x] Los cambios en el código del proyecto se reflejan en las predicciones, sin consultas ni pausas apreciables en la interfaz por analizar todos los archivos en cada pulsación.
+- [x] El ZIP se construye, supera las verificaciones y se instala localmente en IntelliJ IDEA 2026.3.1 o actualización posterior de la rama `263` con la funcionalidad gratuita.
+
+## Verificación del MVP
+
+Se verificó `0.1.0` en IntelliJ IDEA 2026.3.1 (build `263.8311.190`), con 19 pruebas, comprobación del ZIP y Plugin Verifier compatible. El archivo fue cargado en una instancia de desarrollo aislada que tenía deshabilitado Ultimate. La consulta del proyecto está acotada y se ejecuta en una acción de lectura cancelable fuera de la interfaz. No se realizó un benchmark cuantitativo de repositorios grandes ni una comprobación separada en 2026.3.2.
 
 ## Open Questions
 

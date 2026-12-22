@@ -6,6 +6,15 @@ internal data class PredictionCandidate(
     val proximity: Int = 0,
 )
 
+/** Existing editor text is represented separately so accepting a suggestion never duplicates it. */
+internal data class Prediction(
+    val beforeExisting: String,
+    val existing: String = "",
+    val afterExisting: String = "",
+) {
+    val insertedText: String get() = beforeExisting + afterExisting
+}
+
 internal object PredictionEngine {
     const val MAX_LINES = 6
     const val MAX_LENGTH = 400
@@ -15,7 +24,7 @@ internal object PredictionEngine {
         indentation: String,
         trailingText: String,
         candidates: Collection<PredictionCandidate>,
-    ): String? {
+    ): Prediction? {
         if (prefix.trim().length < 2) return null
         val trailing = trailingText.trimEnd()
         val ranked = candidates
@@ -30,15 +39,24 @@ internal object PredictionEngine {
                 .thenBy { it.text })
 
         for (candidate in ranked) {
-            var continuation = candidate.text.removePrefix(prefix)
-            if (trailing.isNotEmpty()) {
-                // A completion can fill the gap before existing text, but cannot overwrite it.
-                if ('\n' in continuation || !continuation.endsWith(trailing)) continue
-                continuation = continuation.removeSuffix(trailing)
-            }
-            if (continuation.isNotBlank()) {
+            val continuation = candidate.text.removePrefix(prefix)
+            if (trailing.isEmpty()) {
                 val rendered = continuation.replace("\n", "\n$indentation")
-                if (withinLimits(prefix + rendered)) return rendered
+                if (rendered.isNotBlank() && withinLimits(prefix + rendered)) return Prediction(rendered)
+                continue
+            }
+            // Preserve a matching suffix or a closing token that IntelliJ has already inserted.
+            val firstLine = continuation.substringBefore('\n')
+            val existingAt = when {
+                '\n' !in continuation && continuation.endsWith(trailing) -> continuation.length - trailing.length
+                trailing.all { it in ")]};" } -> firstLine.indexOf(trailing)
+                else -> -1
+            }
+            if (existingAt < 0) continue
+            val before = continuation.substring(0, existingAt)
+            val after = continuation.substring(existingAt + trailing.length).replace("\n", "\n$indentation")
+            if ((before + after).isNotBlank() && withinLimits(prefix + before + trailing + after)) {
+                return Prediction(before, trailing, after)
             }
         }
         return null
