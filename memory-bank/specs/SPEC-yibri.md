@@ -44,6 +44,23 @@ if (selectedUser == null) {
 
 Si hay varias sustituciones igualmente válidas, se descarta esa adaptación.
 
+## Snippets personalizados (0.3.0)
+
+Alcance confirmado por el usuario el 2026-12-22: activadores personalizados, una pantalla de ajustes dentro de IntelliJ y vista previa del bloque completo, aceptada con Tab.
+
+- En Settings → Tools → Yibri Snippets se pueden crear, editar y eliminar parejas de activador y código Java multilínea. Los activadores son identificadores Java de una palabra, únicos y sensibles a mayúsculas. Se guardan en la configuración local del IDE y están disponibles en todos los proyectos Java.
+- Cuando el usuario escribe exactamente el activador como único contenido de una línea de código, aparece el bloque asociado en gris. Tab reemplaza el activador por el bloque; Esc conserva el texto que estaba escrito. El código de la plantilla se trata como texto explícito del usuario y conserva su indentación relativa. Funciona en declaraciones y bloques de código Java, sin sugerencias dentro de comentarios ni cadenas.
+- Los snippets personalizados pueden ocupar más de seis líneas y tienen prioridad en caso de coincidencia exacta. La predicción existente continúa en las demás posiciones, incluyendo el catálogo de Java de la versión 0.2.0.
+- Los cambios se guardan mediante Apply/OK y se conservan tras reiniciar IntelliJ. Cancel descarta la edición pendiente. No se sincronizan con servicios remotos.
+- Se reutilizan las API nativas de configuración persistente e inline completion de IntelliJ. El manejador de inserción comprueba el activador y el texto aceptado antes de reemplazarlo.
+
+### Verificación de snippets personalizados
+
+- [ ] Crear, editar y eliminar un snippet mediante los ajustes, guardar y recuperar el estado tras recargarlo; validar activadores vacíos o duplicados.
+- [ ] Escribir `ejercicio1` y ver el código completo en gris. Tab sustituye el activador por el bloque, incluido uno de más de seis líneas; Esc descarta la sugerencia sin editar el documento.
+- [ ] Respetar indentación, texto existente, ámbito Java y las predicciones anteriores. Reconocer solamente un activador completo en su propia línea.
+- [ ] Construir un nuevo ZIP y comprobar las pruebas del editor, la estructura y el Plugin Verifier.
+
 ## Tech Stack
 
 - IntelliJ IDEA 2026.3.1 o actualización posterior de la rama `263`, con Java PSI y el plugin Java integrado (`com.intellij.java`).
