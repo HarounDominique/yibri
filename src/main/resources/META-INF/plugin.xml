@@ -6,6 +6,8 @@
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.java</depends>
     <extensions defaultExtensionNs="com.intellij">
+        <applicationConfigurable parentId="tools" instance="com.yibri.snippets.SnippetSettingsConfigurable"
+                                 id="com.yibri.java.predictive.snippets" displayName="Yibri Snippets"/>
         <inline.completion.provider implementation="com.yibri.editor.YibriInlineCompletionProvider"/>
     </extensions>
 </idea-plugin>

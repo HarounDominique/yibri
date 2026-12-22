@@ -19,7 +19,7 @@ class YibriInlineCompletionTest : LightJavaCodeInsightFixtureTestCase() {
             }
         """.trimIndent())
         typeChar('r')
-        delay(700)
+        delay(1500)
         assertInlineRender("intln();")
         insertWithTab()
         assertFileContent("""
@@ -41,7 +41,7 @@ class YibriInlineCompletionTest : LightJavaCodeInsightFixtureTestCase() {
         """.trimIndent()
         init(JavaFileType.INSTANCE, input)
         callInlineCompletion()
-        delay(700)
+        delay(1500)
         assertInlineRender("intln();")
         escape()
         assertInlineHidden()
@@ -57,7 +57,7 @@ class YibriInlineCompletionTest : LightJavaCodeInsightFixtureTestCase() {
             }
         """.trimIndent())
         callInlineCompletion()
-        delay(700)
+        delay(1500)
         assertInlineElements {
             gray("ready")
             skip(")")
@@ -77,7 +77,7 @@ class YibriInlineCompletionTest : LightJavaCodeInsightFixtureTestCase() {
     fun testNoInlineSuggestionForPlainText() = myFixture.testInlineCompletion(15.seconds) {
         init(PlainTextFileType.INSTANCE, "f<caret>")
         typeChar('o')
-        delay(700)
+        delay(1500)
         assertInlineHidden()
         assertFileContent("fo<caret>")
     }

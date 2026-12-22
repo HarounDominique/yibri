@@ -22,3 +22,5 @@ Thumbs.db
 build/
 .idea/
 *.iml
+
+.kotlin/
